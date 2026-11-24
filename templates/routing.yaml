@@ -184,6 +184,7 @@ rules:
   - IP-CIDR,10.0.0.0/8,🏢 公司内网,no-resolve
   - DOMAIN-SUFFIX,dongfu1.com,🏢 公司内网
   - DOMAIN-SUFFIX,dongfangfuli.com,🏢 公司内网
+  - DOMAIN-SUFFIX,dongfuhealth.com,🏢 公司内网
   - DOMAIN-SUFFIX,psf-dev.com,🏢 公司内网
   - DOMAIN-SUFFIX,ocjfuli.com,🏢 公司内网
 

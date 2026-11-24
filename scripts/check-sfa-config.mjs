@@ -52,6 +52,7 @@ for (const domain of ["cfcdn.229929605.xyz", "cjp.229929605.xyz", "crn.229929605
 checkDomain("box.tm.229929605.xyz", "🚀 节点选择", "dns-remote");
 checkDomain("host.tail945737.ts.net", "tailscale", "dns-tailscale");
 checkDomain("intranet.psf-dev.com", "🏢 公司内网", "dns-fakeip");
+checkDomain("intranet.dongfuhealth.com", "🏢 公司内网", "dns-fakeip");
 for (const domain of ["play.google.com", "android.apis.google.com", "android.clients.google.com", "dl.google.com", "dl-ssl.google.com", "redirector.gvt1.com", "www.gvt3.com", "connectivitycheck.android.com"]) {
   checkDomain(domain, "Google", "dns-fakeip");
 }

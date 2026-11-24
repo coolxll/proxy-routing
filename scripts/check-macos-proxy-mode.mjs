@@ -154,6 +154,7 @@ test('stale company DNS policies are removed while domain routing and unrelated 
   assert.equal(config.dns['nameserver-policy']['example.test'][0], 'https://1.1.1.1/dns-query');
   assert.equal(config.rules.some(rule => /10\.8\.(100|121)\.121/.test(rule)), false);
   assert.ok(config.rules.includes('DOMAIN-SUFFIX,dongfangfuli.com,🏢 公司内网'));
+  assert.ok(config.rules.includes('DOMAIN-SUFFIX,dongfuhealth.com,🏢 公司内网'));
   assert.ok(!config.dns['fake-ip-filter'].includes('+.dongfangfuli.com'));
 });
 test('proxy environment bypasses known Tailnet addresses without bypassing company domains', () => {

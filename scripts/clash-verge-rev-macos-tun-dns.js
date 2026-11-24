@@ -58,6 +58,7 @@ function macosProxyConfig(config, { mode = "proxy", tailscaleInterface } = {}) {
   const companyDomains = [
     "dongfu1.com",
     "dongfangfuli.com",
+    "dongfuhealth.com",
     "psf-dev.com",
     "ocjfuli.com"
   ];

@@ -445,7 +445,7 @@ function buildConfig(nodes, environment, domainRuleSets) {
 
   const tailnetRoutes = ["100.64.0.0/10", "fd7a:115c:a1e0::/48", ...csv(environment.SFA_TAILSCALE_ROUTES)];
   const tailnetDnsDomains = ["ts.net", ...csv(environment.SFA_TAILSCALE_DNS_DOMAINS)];
-  const companyDomains = ["dongfangfuli.com", "psf-dev.com", "ocjfuli.com"];
+  const companyDomains = ["dongfangfuli.com", "dongfuhealth.com", "psf-dev.com", "ocjfuli.com"];
   // 229929605.xyz 默认走代理；以下主机依赖直连（节点服务器、认证、订阅与大流量）。
   // derp-sh 由上面的 direct-local 规则单独处理。其余子域（komodo、beszel 等
   // Cloudflare 橙云主机）落到 final 的代理出口，缓解直连抖动。

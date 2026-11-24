@@ -414,6 +414,7 @@
     "outboundTag": "direct",
     "domain": [
       "domain:dongfangfuli.com",
+      "domain:dongfuhealth.com",
       "domain:psf-dev.com"
     ],
     "enabled": true,

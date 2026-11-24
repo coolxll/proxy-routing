@@ -215,7 +215,7 @@ Cloud Code 后端、OAuth token 刷新、地区判定、模型容量和代理长
 办公版额外包含：
 
 - 自动注入 `corp172-proxy`（`100.93.132.98:1080` SOCKS5）和「🏢 公司内网」策略组；
-- `dongfangfuli.com`、`psf-dev.com`、`ocjfuli.com` 及其子域名与 `10.0.0.0/8` 分流进入「🏢 公司内网」，由 `corp172` 宿主机远端解析 DNS 并直连出站；
+- `dongfangfuli.com`、`dongfuhealth.com`、`psf-dev.com`、`ocjfuli.com` 及其子域名与 `10.0.0.0/8` 分流进入「🏢 公司内网」，由 `corp172` 宿主机远端解析 DNS 并直连出站；
 - 不再强行本地解析 `vpnDns`，消除在家庭网络或未连 VPN 时的 DNS 查询超时，实现办公网、家庭网与出差场景自适应；
 - 让 `10.0.0.0/8` 继续进入 TUN 后转送给代理节点。
 

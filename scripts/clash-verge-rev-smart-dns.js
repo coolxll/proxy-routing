@@ -34,6 +34,7 @@ function main(config) {
   // 公司域名通过 corp172 远端代理直连，兼顾办公网与家庭网无感接入
   const companyDomains = [
     "dongfangfuli.com",
+    "dongfuhealth.com",
     "psf-dev.com",
     "ocjfuli.com"
   ];

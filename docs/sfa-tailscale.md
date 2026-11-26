@@ -146,6 +146,11 @@ node scripts/build-sfa-config.mjs
 
 ## 当前分流映射
 
+配置启用了 `clash_api.default_mode: "Rule"` 与 `clash_mode` 规则，可在 SFA 首页直接切换 `Rule` / `Global` / `Direct` 模式：
+- `Rule`（默认）：按完整分流规则与 DNS 优先级转发。
+- `Global`：保留 Tailscale 与 `derp-sh` 本地路径，其余进入 TUN 的流量统一走【🚀 节点选择】与 `dns-remote`（注意 `exclude_package` 绕过 TUN 的国内应用不受影响）。
+- `Direct`：保留 Tailscale 与 `derp-sh` 本地路径，其余流量统一走 `direct` 与 `dns-cn`。
+
 规则顺序与 Clash 模板一致：Tailscale、公司内网、私有地址、广告、Windows Update、大流量、Google、
 AI、Microsoft、GitHub、Telegram、银行、DMM、额外直连/代理、中国域名和 GeoIP、最终兜底。
 策略组采用精简架构，与 Clash 保持一致：包含【🚀 节点选择】、【♻️ 自动选择】、【Google】、【🤖 AI】、【⬇️ 大流量】、【🇯🇵 日本】6 个核心组，以及按需启用的【🏢 公司内网】；

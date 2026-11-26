@@ -21,20 +21,21 @@ for (const set of config.route.rule_set.filter((set) => set.format === "source")
   const filename = fileURLToPath(new URL(`../rules/sing-box/${set.tag}.json`, import.meta.url));
   sources.set(set.tag, JSON.parse(await readFile(filename, "utf8")).rules);
 }
-function matches(rule, domain, queryType) {
+function matches(rule, domain, queryType, mode = "Rule") {
   if (rule.query_type && rule.query_type !== queryType) return false;
-  if (rule.rule_set) return (sources.get(rule.rule_set) ?? []).some((entry) => matches(entry, domain, queryType));
+  if (rule.clash_mode) return rule.clash_mode === mode;
+  if (rule.rule_set) return (sources.get(rule.rule_set) ?? []).some((entry) => matches(entry, domain, queryType, mode));
   return (rule.domain ?? []).includes(domain)
     || (rule.domain_suffix ?? []).some((suffix) => domain === suffix || domain.endsWith(`.${suffix}`))
     || (rule.domain_keyword ?? []).some((keyword) => domain.includes(keyword))
     || (rule.domain_regex ?? []).some((pattern) => new RegExp(pattern).test(domain));
 }
-function checkDomain(domain, outbound, server) {
+function checkDomain(domain, outbound, server, mode = "Rule") {
   // No matching route or DNS rule means the flow falls through to route.final / dns.final.
-  const route = config.route.rules.find((rule) => rule.action === "route" && matches(rule, domain));
-  const dns = config.dns.rules.find((rule) => matches(rule, domain, "A"));
-  assert.equal(route?.outbound ?? config.route.final, outbound, `${domain}: outbound`);
-  assert.equal(dns?.server ?? config.dns.final, server, `${domain}: DNS`);
+  const route = config.route.rules.find((rule) => rule.action === "route" && matches(rule, domain, undefined, mode));
+  const dns = config.dns.rules.find((rule) => matches(rule, domain, "A", mode));
+  assert.equal(route?.outbound ?? config.route.final, outbound, `${domain} (${mode}): outbound`);
+  assert.equal(dns?.server ?? config.dns.final, server, `${domain} (${mode}): DNS`);
 }
 // These used to be split between direct DNS and a different outbound.
 checkDomain("officeapps.live.com", "🚀 节点选择", "dns-remote");
@@ -122,4 +123,14 @@ const adBlockRules = config.route.rules.filter((rule) => rule.outbound === "bloc
 assert.deepEqual(adBlockRules.map((rule) => rule.rule_set), ["tracking", "ad-union"], "ad blocking rule sets");
 assert(!config.route.rule_set.some((set) => set.tag === "geosite-category-ads-all"), "compiled ad union replaces the remote geosite set");
 assert.equal(config.route.rules.find((rule) => rule.action === "route" && matches(rule, "doubleclick.net", "A"))?.outbound, "block");
-console.log("SFA DNS order, direct resolution, Google Play and Tailnet regression checks passed");
+assert.equal(config.experimental.clash_api.default_mode, "Rule");
+for (const domain of ["login.live.com", "cfcdn.229929605.xyz", "play.google.com", "intranet.psf-dev.com"]) {
+  checkDomain(domain, "🚀 节点选择", "dns-remote", "Global");
+}
+checkDomain("host.tail945737.ts.net", "tailscale", "dns-tailscale", "Global");
+checkDomain("derp-sh.229929605.xyz", "direct-local", "dns-local", "Global");
+for (const domain of ["play.google.com", "komodo.229929605.xyz"]) {
+  checkDomain(domain, "direct", "dns-cn", "Direct");
+}
+checkDomain("host.tail945737.ts.net", "tailscale", "dns-tailscale", "Direct");
+console.log("SFA DNS order, direct resolution, Google Play, clash_mode and Tailnet regression checks passed");

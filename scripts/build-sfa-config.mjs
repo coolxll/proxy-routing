@@ -495,10 +495,12 @@ function buildConfig(nodes, environment, domainRuleSets) {
     { protocol: "dns", action: "hijack-dns" },
     { domain_suffix: tailnetDnsDomains, action: "route", outbound: "tailscale" },
     { ip_cidr: tailnetRoutes, action: "route", outbound: "tailscale" },
+    { domain: ["derp-sh", "derp-sh.229929605.xyz"], action: "route", outbound: "direct-local" },
+    { clash_mode: "Global", action: "route", outbound: proxyTag },
+    { clash_mode: "Direct", action: "route", outbound: "direct" },
     // 公司内网与业务域名（优先于 private 直连，默认走 corp172 远端代理直连）
     { domain_suffix: companyDomains, action: "route", outbound: corpTag },
     { ip_cidr: ["10.0.0.0/8"], action: "route", outbound: corpTag },
-    { domain: ["derp-sh", "derp-sh.229929605.xyz"], action: "route", outbound: "direct-local" },
     { domain: personalDirectDomains, action: "route", outbound: "direct" },
     route("private", "direct"),
     // Google UnBan entries must skip ad blocking while following the Google exit.
@@ -574,14 +576,16 @@ function buildConfig(nodes, environment, domainRuleSets) {
         { preferred_by: "dns-tailscale", action: "route", server: "dns-tailscale" },
         { domain_suffix: tailnetDnsDomains, action: "route", server: "dns-tailscale" },
         { domain_regex: ["^[^.]+$"], action: "route", server: "dns-tailscale" },
-        // Internal company domains resolve via Fake-IP so Android avoids public NXDOMAIN/timeout;
-        // sing-box maps the Fake-IP back to the original domain name and the SOCKS5 proxy resolves it remotely.
-        { domain_suffix: companyDomains, query_type: "A", action: "route", server: "dns-fakeip" },
-        { domain_suffix: companyDomains, action: "predefined", rcode: "NOERROR" },
         // Keep public traffic on IPv4 even when Android has a nominal but unreliable
         // IPv6 address. Tailscale DNS rules above still return AAAA for Tailnet names.
         { query_type: "AAAA", action: "predefined", rcode: "NOERROR" },
         { domain_suffix: ["msftconnecttest.com", "msftncsi.com"], action: "route", server: "dns-local" },
+        { clash_mode: "Global", action: "route", server: "dns-remote" },
+        { clash_mode: "Direct", action: "route", server: "dns-cn" },
+        // Internal company domains resolve via Fake-IP so Android avoids public NXDOMAIN/timeout;
+        // sing-box maps the Fake-IP back to the original domain name and the SOCKS5 proxy resolves it remotely.
+        { domain_suffix: companyDomains, query_type: "A", action: "route", server: "dns-fakeip" },
+        { domain_suffix: companyDomains, action: "predefined", rcode: "NOERROR" },
         // Only the keep-direct hosts use the domestic resolver; the rest of the zone is
         // resolved by the selected proxy exit (publicDnsRules already maps direct-domains
         // to dns-cn and leaves everything else on the proxied classification).
@@ -647,6 +651,9 @@ function buildConfig(nodes, environment, domainRuleSets) {
       override_android_vpn: true,
     },
     experimental: {
+      clash_api: {
+        default_mode: "Rule",
+      },
       cache_file: {
         enabled: true,
         path: "cache.db",

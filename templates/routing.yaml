@@ -111,6 +111,7 @@ dns:
     - "localhost"
     - "+.local"
     - "+.tailscale.com"
+    - "+.tailscale.io"
     - "+.ts.net"
 
 proxies: ~
@@ -179,6 +180,15 @@ rules:
   - DOMAIN,dffe-log.cn-shanghai.log.aliyuncs.com,REJECT
   - DOMAIN,gio.dongfangfuli.com,REJECT
   - DOMAIN,h5speed.m.jd.com,REJECT
+
+  # Tailscale 守护进程与 CLI 直连（Windows / Linux / macOS），防止 TUN 劫持 STUN/UDP 打洞与 DERP 流量导致出口绕代理
+  - PROCESS-NAME,tailscaled.exe,DIRECT
+  - PROCESS-NAME,tailscale-ipn.exe,DIRECT
+  - PROCESS-NAME,tailscaled,DIRECT
+  - PROCESS-NAME,tailscale,DIRECT
+  - PROCESS-NAME,Tailscale,DIRECT
+  - PROCESS-NAME,io.tailscale.ipn.macsys.network-extension,DIRECT
+  - PROCESS-NAME,IPNExtension,DIRECT
 
   # 公司内网与业务域名（优先于 private，默认 DIRECT，按需切换本地 SSH）
   - IP-CIDR,10.0.0.0/8,🏢 公司内网,no-resolve

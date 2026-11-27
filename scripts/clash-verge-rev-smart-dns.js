@@ -120,6 +120,7 @@ function main(config) {
     "localhost",
     "+.local",
     "+.tailscale.com",
+    "+.tailscale.io",
     "+.ts.net"
   ];
 
@@ -149,8 +150,19 @@ function main(config) {
     domain => `DOMAIN-SUFFIX,${domain},${corpGroupName}`
   );
 
+  const tailscaleProcessRules = [
+    "PROCESS-NAME,tailscaled.exe,DIRECT",
+    "PROCESS-NAME,tailscale-ipn.exe,DIRECT",
+    "PROCESS-NAME,tailscaled,DIRECT",
+    "PROCESS-NAME,tailscale,DIRECT",
+    "PROCESS-NAME,Tailscale,DIRECT",
+    "PROCESS-NAME,io.tailscale.ipn.macsys.network-extension,DIRECT",
+    "PROCESS-NAME,IPNExtension,DIRECT"
+  ];
+
   const myRules = [
     ...privacyRejectRules,
+    ...tailscaleProcessRules,
     `IP-CIDR,10.0.0.0/8,${corpGroupName},no-resolve`,
     ...companyRules
   ];
@@ -164,16 +176,18 @@ function main(config) {
 
   /*
    * 6. TUN 排除列表
-   * 让 10.0.0.0/8 进入 TUN 虚拟网卡，由 Mihomo 规则转送给「🏢 公司内网」
+   * 让 10.0.0.0/8 进入 TUN 虚拟网卡，由 Mihomo 规则转送给「🏢 公司内网」，
+   * 同时确保 Tailnet CGNAT/IPv6 网段始终排除在 TUN 之外。
    */
-  if (
-    config.tun &&
-    Array.isArray(config.tun["route-exclude-address"])
-  ) {
-    config.tun["route-exclude-address"] =
-      config.tun["route-exclude-address"].filter(
-        item => item !== "10.0.0.0/8"
-      );
+  if (config.tun) {
+    const existingExclusions = Array.isArray(config.tun["route-exclude-address"])
+      ? config.tun["route-exclude-address"].filter(item => item !== "10.0.0.0/8")
+      : [];
+    config.tun["route-exclude-address"] = [...new Set([
+      ...existingExclusions,
+      "100.64.0.0/10",
+      "fd7a:115c:a1e0::/48"
+    ])];
   }
 
   return config;

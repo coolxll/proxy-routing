@@ -181,6 +181,7 @@ function macosProxyConfig(config, { mode = "proxy", tailscaleInterface } = {}) {
     "localhost",
     "+.local",
     "+.tailscale.com",
+    "+.tailscale.io",
     "+.ts.net"
   ];
 
@@ -212,8 +213,19 @@ function macosProxyConfig(config, { mode = "proxy", tailscaleInterface } = {}) {
     domain => `DOMAIN-SUFFIX,${domain},${corpGroupName}`
   );
 
+  const tailscaleProcessRules = [
+    "PROCESS-NAME,tailscaled.exe,DIRECT",
+    "PROCESS-NAME,tailscale-ipn.exe,DIRECT",
+    "PROCESS-NAME,tailscaled,DIRECT",
+    "PROCESS-NAME,tailscale,DIRECT",
+    "PROCESS-NAME,Tailscale,DIRECT",
+    "PROCESS-NAME,io.tailscale.ipn.macsys.network-extension,DIRECT",
+    "PROCESS-NAME,IPNExtension,DIRECT"
+  ];
+
   const myRules = [
     ...privacyRejectRules,
+    ...tailscaleProcessRules,
     `IP-CIDR,10.0.0.0/8,${corpGroupName},no-resolve`,
     ...companyRules
   ];

@@ -85,6 +85,7 @@ function main(config) {
     "localhost",
     "+.local",
     "+.tailscale.com",
+    "+.tailscale.io",
     "+.ts.net"
   ];
 

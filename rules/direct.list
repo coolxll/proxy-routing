@@ -62,6 +62,9 @@ DOMAIN,migu2.bytecloudapp.com
 DOMAIN-SUFFIX,hongguoduanju.com
 DOMAIN,dl.coolxll.com
 DOMAIN-SUFFIX,tail945737.ts.net
+# Tailscale 控制面与官方 DERP 直连，避免被代理劫持导致 NAT 打洞失败或绕道海外 DERP
+DOMAIN-SUFFIX,tailscale.com
+DOMAIN-SUFFIX,tailscale.io
 
 # 代理节点服务器：强制直连，避免节点连接再次命中代理形成多重链路
 IP-CIDR,156.246.92.208/32,no-resolve

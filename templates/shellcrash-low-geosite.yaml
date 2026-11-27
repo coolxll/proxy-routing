@@ -42,6 +42,8 @@ dns:
     - "kddi-ws.bytecloudapp.com"
     - "migu1.bytecloudapp.com"
     - "migu2.bytecloudapp.com"
+    - "+.tailscale.com"
+    - "+.tailscale.io"
     - "+.ts.net"
 
 proxies: ~
@@ -101,6 +103,10 @@ rules:
   - DOMAIN,dffe-log.cn-shanghai.log.aliyuncs.com,REJECT
   - DOMAIN,gio.dongfangfuli.com,REJECT
   - DOMAIN,h5speed.m.jd.com,REJECT
+
+  # Tailscale 守护进程与 CLI 直连（Linux / 路由器），防止透明代理劫持打洞与 DERP
+  - PROCESS-NAME,tailscaled,DIRECT
+  - PROCESS-NAME,tailscale,DIRECT
 
   # 局域网 / 私有地址
   - RULE-SET,private,DIRECT

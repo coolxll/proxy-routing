@@ -33,8 +33,6 @@
         "v10.events.data.microsoft.com",
         "mobile.events.data.microsoft.com",
         "incoming.telemetry.mozilla.org",
-        "eu.i.posthog.com",
-        "us.i.posthog.com",
         "adblockplus.telemetry.eyeo.com",
         "abp.telemetry.adblockplus.org",
         "analytics.immersivetranslate.com",

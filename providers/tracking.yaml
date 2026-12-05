@@ -30,8 +30,6 @@ payload:
   - 'DOMAIN,v10.events.data.microsoft.com'
   - 'DOMAIN,mobile.events.data.microsoft.com'
   - 'DOMAIN,incoming.telemetry.mozilla.org'
-  - 'DOMAIN,eu.i.posthog.com'
-  - 'DOMAIN,us.i.posthog.com'
   - 'DOMAIN,adblockplus.telemetry.eyeo.com'
   - 'DOMAIN,abp.telemetry.adblockplus.org'
   - 'DOMAIN,analytics.immersivetranslate.com'

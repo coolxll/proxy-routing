@@ -30,6 +30,7 @@ function main(config) {
   ];
   const legacyZonePatterns = ["229929605.xyz", "bytecloudapp.com"]
     .flatMap(zone => [zone, `+.${zone}`, `*.${zone}`]);
+  const retiredDnsEntries = [...legacyZonePatterns, "opencode.229929605.xyz"];
 
   if (!config.dns) {
     config.dns = {};
@@ -57,8 +58,8 @@ function main(config) {
     delete oldPolicy[key];
   });
 
-  // 清掉旧订阅中的整域 DNS 例外，保留精确主机策略。
-  for (const key of legacyZonePatterns) {
+  // 清掉旧订阅中的整域 DNS 例外与已停用直连主机，保留精确主机策略。
+  for (const key of retiredDnsEntries) {
     delete oldPolicy[key];
   }
 
@@ -89,8 +90,8 @@ function main(config) {
     "+.ts.net"
   ];
 
-  // 整域排除会覆盖上面的精确主机，代理主机必须去掉整域 Fake-IP 过滤。
-  const retireWholeZone = item => legacyZonePatterns.includes(item);
+  // 整域排除会覆盖上面的精确主机，代理主机必须去掉整域与已停用主机的 Fake-IP 过滤。
+  const retireWholeZone = item => retiredDnsEntries.includes(item);
 
   config.dns["fake-ip-filter"] = [
     ...new Set([

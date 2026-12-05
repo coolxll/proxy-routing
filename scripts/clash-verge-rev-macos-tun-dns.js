@@ -53,6 +53,7 @@ function macosProxyConfig(config, { mode = "proxy", tailscaleInterface } = {}) {
   ];
   const legacyZonePatterns = ["229929605.xyz", "bytecloudapp.com"]
     .flatMap(zone => [zone, `+.${zone}`, `*.${zone}`]);
+  const retiredDnsEntries = [...legacyZonePatterns, "opencode.229929605.xyz"];
 
   // 公司域名默认本地直连，需要时通过 corp172 的 SSH SOCKS 出口。
   const companyDomains = [
@@ -145,8 +146,8 @@ function macosProxyConfig(config, { mode = "proxy", tailscaleInterface } = {}) {
     delete oldPolicy[domain];
   }
 
-  // 清掉旧订阅中的整域 DNS 例外，保留精确主机策略。
-  for (const key of legacyZonePatterns) {
+  // 清掉旧订阅中的整域 DNS 例外与已停用直连主机，保留精确主机策略。
+  for (const key of retiredDnsEntries) {
     delete oldPolicy[key];
   }
 
@@ -185,7 +186,7 @@ function macosProxyConfig(config, { mode = "proxy", tailscaleInterface } = {}) {
     "+.ts.net"
   ];
 
-  const retireWholeZone = item => legacyZonePatterns.includes(item)
+  const retireWholeZone = item => retiredDnsEntries.includes(item)
     || companyDomains.some(domain =>
       item === domain || item === `+.${domain}` || item === `*.${domain}`
     );

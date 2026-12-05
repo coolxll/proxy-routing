@@ -60,6 +60,10 @@ DOMAIN,kddi-ws.bytecloudapp.com
 DOMAIN,migu1.bytecloudapp.com
 DOMAIN,migu2.bytecloudapp.com
 DOMAIN-SUFFIX,hongguoduanju.com
+# 国内常用服务补漏（ACL4SSR ChinaDomain.list 未收录，防止 Shadowrocket / ShellCrash 无 GeoSite 场景漏代理）
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,feishu.cn
+DOMAIN-SUFFIX,tencentcos.cn
 DOMAIN,dl.coolxll.com
 DOMAIN-SUFFIX,tail945737.ts.net
 # Tailscale 控制面与官方 DERP 直连，避免被代理劫持导致 NAT 打洞失败或绕道海外 DERP

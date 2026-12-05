@@ -33,6 +33,8 @@ DOMAIN,api.deps.dev
 # Google Services
 DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.cn
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,googlemail.com
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,googleusercontent.com

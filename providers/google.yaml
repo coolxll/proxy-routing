@@ -19,11 +19,6 @@ payload:
   - DOMAIN-SUFFIX,googleapis.com
   - DOMAIN-SUFFIX,gstatic.com
   - DOMAIN-SUFFIX,googleusercontent.com
-  - DOMAIN-SUFFIX,googleanalytics.com
-  - DOMAIN-SUFFIX,googleadservices.com
-  - DOMAIN-SUFFIX,googlesyndication.com
-  - DOMAIN-SUFFIX,google-analytics.com
-  - DOMAIN-SUFFIX,googleadapis.com
   - DOMAIN-SUFFIX,google-apis.com
   - DOMAIN-SUFFIX,googledrive.com
   - DOMAIN-SUFFIX,googlezip.net
@@ -36,6 +31,5 @@ payload:
   - DOMAIN-SUFFIX,android.com
   - DOMAIN-SUFFIX,android.apis.google.com
   - DOMAIN-SUFFIX,1e100.net
-  - DOMAIN-SUFFIX,doubleclick.net
   - DOMAIN-SUFFIX,chrome.com
   - DOMAIN-SUFFIX,recaptcha.net

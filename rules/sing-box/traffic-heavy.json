@@ -38,7 +38,14 @@
         "appldnld.apple.com",
         "mesu.apple.com",
         "releases.openai.com",
-        "downloads.claude.ai"
+        "downloads.claude.ai",
+        "releases.raycast.com",
+        "x-r2.raycast-releases.com",
+        "update.code.visualstudio.com",
+        "main.vscode-cdn.net",
+        "update.googleapis.com",
+        "storage.googleapis.com",
+        "cdn.playwright.dev"
       ]
     }
   ]

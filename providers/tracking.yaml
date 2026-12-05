@@ -26,9 +26,20 @@ payload:
   - 'DOMAIN-SUFFIX,instabug.com'
   - 'DOMAIN-SUFFIX,embrace.io'
 
+  # 客户端与系统遥测（日志实测补漏）
+  - 'DOMAIN,v10.events.data.microsoft.com'
+  - 'DOMAIN,mobile.events.data.microsoft.com'
+  - 'DOMAIN,incoming.telemetry.mozilla.org'
+  - 'DOMAIN,eu.i.posthog.com'
+  - 'DOMAIN,us.i.posthog.com'
+  - 'DOMAIN,adblockplus.telemetry.eyeo.com'
+  - 'DOMAIN,abp.telemetry.adblockplus.org'
+  - 'DOMAIN,analytics.immersivetranslate.com'
+
   # 国内统计/归因（避开推送端点 msg.umeng.com / umengcloud.com）
   - 'DOMAIN,alogs.umeng.com'
   - 'DOMAIN,ulogs.umeng.com'
+  - 'DOMAIN,oslogs.umeng.com'
   - 'DOMAIN-SUFFIX,umeng.co'
   - 'DOMAIN-SUFFIX,sensorsdata.cn'
   - 'DOMAIN-SUFFIX,sensorsdata.com'

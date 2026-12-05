@@ -3,8 +3,6 @@
 
 # 常见 BT / PT / Tracker 关键字
 DOMAIN-KEYWORD,torrent
-DOMAIN-KEYWORD,tracker
-DOMAIN-KEYWORD,announce
 DOMAIN-KEYWORD,bittorrent
 DOMAIN-KEYWORD,aria2
 DOMAIN-KEYWORD,qbittorrent

@@ -45,3 +45,12 @@ DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN,downloads.claude.ai
+
+# 软件更新与大包下载 CDN
+DOMAIN,releases.raycast.com
+DOMAIN,x-r2.raycast-releases.com
+DOMAIN,update.code.visualstudio.com
+DOMAIN,main.vscode-cdn.net
+DOMAIN,update.googleapis.com
+DOMAIN,storage.googleapis.com
+DOMAIN,cdn.playwright.dev

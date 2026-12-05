@@ -30,8 +30,17 @@
         "talkingdata.com"
       ],
       "domain": [
+        "v10.events.data.microsoft.com",
+        "mobile.events.data.microsoft.com",
+        "incoming.telemetry.mozilla.org",
+        "eu.i.posthog.com",
+        "us.i.posthog.com",
+        "adblockplus.telemetry.eyeo.com",
+        "abp.telemetry.adblockplus.org",
+        "analytics.immersivetranslate.com",
         "alogs.umeng.com",
         "ulogs.umeng.com",
+        "oslogs.umeng.com",
         "pingfore.qq.com",
         "pingma.qq.com",
         "oth.eve.mdt.qq.com",

@@ -18,3 +18,7 @@ payload:
   - DOMAIN,res.public.onecdn.static.microsoft
   - DOMAIN,officecdn-microsoft-com.akamaized.net
   - DOMAIN,officeci-mauservice.azurewebsites.net
+  # VS Code 更新与国内直连 CDN（排在 microsoft.list 前，覆盖 vscode.download.prss.microsoft.com）
+  - DOMAIN,update.code.visualstudio.com
+  - DOMAIN,vscode.download.prss.microsoft.com
+  - DOMAIN,main.vscode-cdn.net

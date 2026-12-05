@@ -35,8 +35,6 @@ payload:
   - DOMAIN,downloads.claude.ai
   - DOMAIN,releases.raycast.com
   - DOMAIN,x-r2.raycast-releases.com
-  - DOMAIN,update.code.visualstudio.com
-  - DOMAIN,main.vscode-cdn.net
   - DOMAIN,update.googleapis.com
   - DOMAIN,storage.googleapis.com
   - DOMAIN,cdn.playwright.dev

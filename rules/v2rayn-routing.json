@@ -196,7 +196,10 @@
       "domain:officecdn.microsoft.com",
       "full:res.public.onecdn.static.microsoft",
       "full:officecdn-microsoft-com.akamaized.net",
-      "full:officeci-mauservice.azurewebsites.net"
+      "full:officeci-mauservice.azurewebsites.net",
+      "full:update.code.visualstudio.com",
+      "full:vscode.download.prss.microsoft.com",
+      "full:main.vscode-cdn.net"
     ],
     "enabled": true,
     "remarks": "\uD83E\uDE9F Windows / Microsoft Update \u76F4\u8FDE",

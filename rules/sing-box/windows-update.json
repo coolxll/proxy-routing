@@ -19,7 +19,10 @@
         "tsfe.trafficshaping.dsp.mp.microsoft.com",
         "res.public.onecdn.static.microsoft",
         "officecdn-microsoft-com.akamaized.net",
-        "officeci-mauservice.azurewebsites.net"
+        "officeci-mauservice.azurewebsites.net",
+        "update.code.visualstudio.com",
+        "vscode.download.prss.microsoft.com",
+        "main.vscode-cdn.net"
       ]
     }
   ]

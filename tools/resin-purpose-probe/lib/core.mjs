@@ -4,7 +4,7 @@ export function isHealthyNode(node) {
   return node?.enabled === true && node?.has_outbound === true && node?.circuit_open_since == null;
 }
 
-export function mergeHealthyNodes(instanceNodes, preferredInstance = "rn-direct") {
+export function mergeHealthyNodes(instanceNodes, preferredInstance = Object.keys(instanceNodes)[0]) {
   const merged = new Map();
   for (const [instanceName, nodes] of Object.entries(instanceNodes)) {
     for (const node of nodes.filter(isHealthyNode)) {

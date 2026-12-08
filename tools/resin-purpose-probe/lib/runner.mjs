@@ -191,7 +191,7 @@ export async function runScan(config, options = {}, dependencies = {}) {
     await Promise.all(instances.map((instance) => cleanupTemporaryPlatforms(instance.client)));
     const nodesByInstance = Object.fromEntries(await Promise.all(instances.map(async (instance) => [instance.config.name, await instance.client.listNodes()])));
     const allNodesByInstance = Object.fromEntries(await Promise.all(instances.map(async (instance) => [instance.config.name, await instance.client.listAllNodes()])));
-    const mergedAll = mergeHealthyNodes(nodesByInstance, config.preferredInstance ?? "rn-direct");
+    const mergedAll = mergeHealthyNodes(nodesByInstance, config.preferredInstance ?? config.instances[0]?.name);
     const limited = Number.isInteger(options.limit) && options.limit >= 0;
     const merged = limited ? mergedAll.slice(0, options.limit) : mergedAll;
     const trackedPlatforms = [...PURPOSES, "searxng"];

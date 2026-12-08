@@ -10,14 +10,14 @@ const node = (hash, tag, extra = {}) => ({
   tags: [{ tag }], ...extra,
 });
 
-test("healthy node union deduplicates by node_hash and prefers rn-direct", () => {
+test("healthy node union deduplicates by node_hash and prefers configured instance", () => {
   const merged = mergeHealthyNodes({
-    wujie: [node("AA", "sub/a"), node("BB", "sub/b", { circuit_open_since: "now" })],
-    "rn-direct": [node("aa", "other/a"), node("CC", "sub/c")],
-  });
+    secondary: [node("AA", "sub/a"), node("BB", "sub/b", { circuit_open_since: "now" })],
+    primary: [node("aa", "other/a"), node("CC", "sub/c")],
+  }, "primary");
   assert.deepEqual(merged.map((item) => item.node_hash), ["aa", "cc"]);
-  assert.equal(merged[0].probe_instance, "rn-direct");
-  assert.deepEqual(Object.keys(merged[0].instances).sort(), ["rn-direct", "wujie"]);
+  assert.equal(merged[0].probe_instance, "primary");
+  assert.deepEqual(Object.keys(merged[0].instances).sort(), ["primary", "secondary"]);
 });
 
 test("exact tag regex escapes metacharacters and duplicate tags conflict", () => {

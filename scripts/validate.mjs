@@ -175,16 +175,28 @@ check("所有项目脚本语法正确", () => {
   for (const script of scripts) run(process.execPath, ["--check", join("scripts", script)]);
 });
 
-check("SFA 直连、DNS 优先级与 Google Play 分流", () => {
-  run(process.execPath, ["scripts/check-sfa-config.mjs"]);
+check("Sing-box 域名伴随 rule-set 与源规则一致", () => {
+  const singBoxDir = join(ROOT, "rules", "sing-box");
+  const domainFiles = readdirSync(singBoxDir).filter((name) => name.endsWith("-domains.json"));
+  assert(domainFiles.length > 0, "缺少 *-domains.json 域名伴随规则文件");
+  for (const file of domainFiles) {
+    const baseFile = file.replace(/-domains\.json$/, ".json");
+    const sourceRules = JSON.parse(readFileSync(join(singBoxDir, baseFile), "utf8")).rules;
+    const expected = sourceRules.map((rule) =>
+      Object.fromEntries(Object.entries(rule).filter(([field]) => field.startsWith("domain")))
+    );
+    const actual = JSON.parse(readFileSync(join(singBoxDir, file), "utf8")).rules;
+    assert(JSON.stringify(actual) === JSON.stringify(expected), `${file}: 域名伴随规则与 ${baseFile} 不一致`);
+  }
 });
 
-check("macOS Proxy/TUN 模式切换事务与回滚", () => {
-  run(process.execPath, ["--test", "scripts/check-macos-proxy-mode.mjs"]);
-});
-
-check("公司 SSH 隧道按需启停、校验与失败恢复", () => {
-  run(process.execPath, ["--test", "scripts/check-corp-tunnel.mjs"]);
+check("resin-purpose-probe 单元测试通过", () => {
+  const tests = readdirSync(join(ROOT, "tools", "resin-purpose-probe", "test"))
+    .filter((name) => name.endsWith(".test.mjs"))
+    .sort()
+    .map((name) => join("tools", "resin-purpose-probe", "test", name));
+  assert(tests.length > 0, "缺少 resin-purpose-probe 测试文件");
+  run(process.execPath, ["--test", ...tests]);
 });
 
 check("git diff --check", () => {

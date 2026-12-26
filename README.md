@@ -32,6 +32,7 @@
 │   └── v2rayn-routing.json # v2rayN 远程路由规则
 ├── templates/              # Clash / ShellCrash / Shadowrocket / Subconverter 模板
 │   ├── routing.yaml
+│   ├── shadowrocket-bypass-cn.conf
 │   ├── shadowrocket-rules.module
 │   ├── shadowrocket-tailscale.conf
 │   ├── shellcrash-low-geosite.yaml
@@ -98,7 +99,7 @@ Microsoft 流量按用途拆分，并按以下顺序匹配：
 
 - 标准配置：[`templates/subconverter.ini`](./templates/subconverter.ini) 与 [`templates/routing.yaml`](./templates/routing.yaml)
 - 低 GeoSite 依赖版：[`templates/subconverter-low-geosite.ini`](./templates/subconverter-low-geosite.ini) 与 [`templates/shellcrash-low-geosite.yaml`](./templates/shellcrash-low-geosite.yaml)
-- Shadowrocket 模块与配置：[`templates/shadowrocket-rules.module`](./templates/shadowrocket-rules.module) 与 [`templates/shadowrocket-tailscale.conf`](./templates/shadowrocket-tailscale.conf)
+- Shadowrocket 模块与配置：[`templates/shadowrocket-rules.module`](./templates/shadowrocket-rules.module)、[`templates/shadowrocket-tailscale.conf`](./templates/shadowrocket-tailscale.conf) 与面向分享的极简绕过中国配置 [`templates/shadowrocket-bypass-cn.conf`](./templates/shadowrocket-bypass-cn.conf)
 
 低 GeoSite 版本用本仓库生成的 `ad-union.list` 与 `tracking.list` 替代 `GEOSITE,category-ads-all`，DMM / FANZA 使用 `dmm.list`，中国域名使用 `ChinaDomain.list`，其余流量由 `GEOIP,CN` 和 `MATCH` 兜底，不依赖 GeoSite 数据文件。
 

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml"]
+# ///
 """Isolated speedtest CLI for Mihomo / Clash Verge profiles.
 
 Launches a throwaway mihomo instance on separate ports so your live Clash
@@ -73,7 +77,58 @@ def to_windows_path(posix_path: str) -> str:
     return subprocess.check_output(["wslpath", "-w", posix_path], text=True).strip()
 
 
+def _has_proxies_section(path: str) -> bool:
+    try:
+        if os.path.getsize(path) < 512:
+            return False
+        head = Path(path).read_text(encoding="utf-8", errors="ignore")
+        return "\nproxies:" in head or head.startswith("proxies:")
+    except OSError:
+        return False
+
+
+def _discover_active_verge_profile() -> str | None:
+    verge_dirs = [
+        os.path.expanduser("~/.local/share/io.github.clash-verge-rev.clash-verge-rev"),
+        os.path.expanduser("~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev"),
+    ]
+    if is_wsl():
+        verge_dirs = [
+            *glob.glob("/mnt/c/Users/*/AppData/Roaming/io.github.clash-verge-rev.clash-verge-rev"),
+            *verge_dirs,
+        ]
+
+    for vdir in verge_dirs:
+        index_path = os.path.join(vdir, "profiles.yaml")
+        if not os.path.isfile(index_path):
+            continue
+        try:
+            import yaml
+
+            index = yaml.safe_load(Path(index_path).read_text(encoding="utf-8", errors="ignore")) or {}
+        except Exception:
+            continue
+        current = index.get("current")
+        if not current:
+            continue
+        filename = None
+        for item in index.get("items") or []:
+            if isinstance(item, dict) and item.get("uid") == current and item.get("file"):
+                filename = str(item["file"])
+                break
+        if not filename:
+            filename = f"{current}.yaml"
+        candidate = os.path.join(vdir, "profiles", filename)
+        if os.path.isfile(candidate) and _has_proxies_section(candidate):
+            return candidate
+    return None
+
+
 def discover_profile() -> str:
+    active = _discover_active_verge_profile()
+    if active:
+        return active
+
     patterns = [
         os.path.expanduser("~/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/*.yaml"),
         os.path.expanduser("~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/*.yaml"),
@@ -90,14 +145,10 @@ def discover_profile() -> str:
     for pat in patterns:
         for p in glob.glob(pat):
             base = os.path.basename(p).lower()
-            if base in ("merge.yaml", "script.yaml") or os.path.getsize(p) < 512:
+            if base in ("merge.yaml", "script.yaml"):
                 continue
-            try:
-                head = Path(p).read_text(encoding="utf-8", errors="ignore")
-                if "\nproxies:" in head or head.startswith("proxies:"):
-                    candidates.append((os.path.getmtime(p), p))
-            except OSError:
-                continue
+            if _has_proxies_section(p):
+                candidates.append((os.path.getmtime(p), p))
 
     if not candidates:
         raise SystemExit("Could not auto-detect a Mihomo/Clash profile with proxies; pass --profile PATH.")
@@ -211,7 +262,7 @@ def filter_proxies(
     exclude_patterns: list[str],
     skip_types: set[str],
     allow_chained: bool,
-) -> tuple[list, list[tuple[str, str]]]:
+) -> tuple[list, list[tuple[str, str]], list]:
     inc_re = [re.compile(p, re.IGNORECASE) for p in include_patterns]
     exc_re = [re.compile(p, re.IGNORECASE) for p in exclude_patterns]
     by_name = {p.get("name"): p for p in all_proxies if p.get("name")}
@@ -500,7 +551,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import yaml
     except ImportError as exc:
-        raise SystemExit("PyYAML is required (python3 -m pip install pyyaml inside a venv, or system python3-yaml).") from exc
+        raise SystemExit(
+            "PyYAML is required (run via `uv run scripts/mihomo-speedtest.py ...`, "
+            "or install pyyaml inside a venv / system python3-yaml)."
+        ) from exc
 
     profile_path = args.profile or discover_profile()
     mihomo_bin = args.mihomo_bin or discover_binary()

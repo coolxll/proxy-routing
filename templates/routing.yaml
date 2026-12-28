@@ -138,12 +138,20 @@ proxy-groups:
     interval: 300
     tolerance: 50
     include-all: true
-    exclude-filter: "(?i)(Home-Shanghai|corp172|上海|内网)"
+    exclude-filter: "(?i)(Home-Shanghai|corp172|上海|内网|限流|配额|Metered|Capped|计费|💧)"
     proxies:
+
+  - name: 💎 优质节点
+    type: select
+    include-all: true
+    filter: "(?i)(限流|配额|Metered|Capped|计费|💧)"
+    proxies:
+      - ♻️ 自动选择
 
   - name: Google
     type: select
     proxies:
+      - 💎 优质节点
       - 🚀 节点选择
       - ♻️ 自动选择
       - DIRECT
@@ -152,6 +160,7 @@ proxy-groups:
   - name: 🤖 AI
     type: select
     proxies:
+      - 💎 优质节点
       - 🚀 节点选择
       - ♻️ 自动选择
       - DIRECT
@@ -159,11 +168,12 @@ proxy-groups:
 
   - name: ⬇️ 大流量
     type: select
+    include-all: true
+    exclude-filter: "(?i)(Home-Shanghai|corp172|上海|内网|限流|配额|Metered|Capped|计费|💧)"
     proxies:
       - ♻️ 自动选择
       - 🚀 节点选择
       - DIRECT
-      - __ALL_PROXIES__
 
   - name: 🇯🇵 日本
     type: url-test
@@ -172,6 +182,7 @@ proxy-groups:
     tolerance: 50
     include-all: true
     filter: (日本|Japan|JP|东京|大阪)
+    exclude-filter: "(?i)(限流|配额|Metered|Capped|计费|💧)"
     proxies:
 
 rules:

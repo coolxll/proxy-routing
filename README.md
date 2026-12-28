@@ -72,6 +72,14 @@
 | **🎯 直连** | 额外补充的直连域名与连通性检测端点。 | `direct.list` / `direct.yaml` | `msftconnecttest.com`, `msftncsi.com`, `onedrive.com`, `tailscale.com` 等 |
 | **🌐 代理** | 通用代理规则，用于补充 `geolocation-!cn` 之外需要代理的域名。 | `proxy.list` / `proxy.yaml` | WhatsApp, Signal, Reddit 等 |
 
+### 节点流量配额与分层策略
+
+为防止延迟最低的按量/有限配额节点在自动测速组中吸走大流量（YouTube、包管理器、系统更新、视频站点等），标准模板 [`templates/routing.yaml`](./templates/routing.yaml) 按通用命名标签对节点做流量分层：
+
+- **限流/配额标签**：在订阅生成器中给有流量配额、按量计费或依赖限流前置中转的节点名称加上通用关键字（`限流`、`配额`、`Metered`、`Capped`、`计费` 或 `💧`）；大流量/不限流节点不加标签。
+- **`♻️ 自动选择` / `⬇️ 大流量` / `🇯🇵 日本`**：通过 `exclude-filter` 自动排除带上述标签的节点，确保日常与大流量仅走流量管够节点。
+- **`💎 优质节点`**：通过 `filter` 专门收纳带上述标签的低延迟/高质量节点（无匹配节点时自动回退到 `♻️ 自动选择`），挂载在 `Google` 与 `🤖 AI` 策略组首位，把有限配额用在流量小、对延迟和出口质量敏感的场景。
+
 ### Microsoft 分流原则
 
 Microsoft 流量按用途拆分，并按以下顺序匹配：

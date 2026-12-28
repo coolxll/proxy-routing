@@ -41,6 +41,7 @@
 ├── scripts/
 │   ├── build-ad-union.mjs            # 合并上游广告规则生成 ad-union
 │   ├── build-sing-box-rule-sets.mjs  # 从 .list 生成 Sing-box source rule-set
+│   ├── mihomo-speedtest.py           # 隔离式跨平台 Mihomo / Clash Verge 节点测速脚本
 │   ├── select-cloudflare-ip.py       # 基于真实 WebSocket 握手优选 Cloudflare IPv4
 │   └── validate.mjs                  # 规则一致性、模板结构与单元测试校验
 ├── tools/
@@ -129,6 +130,8 @@ npm run validate
 
 ### 3. 通用工具
 
+- **独立 Go 单二进制测速 CLI（推荐）**：[`netprobe`](https://github.com/coolxll/netprobe)（`netprobe mihomo` 子命令），已整合隔离式 Mihomo 节点批量测速、多出口横向对比、QoS 取证与内网直传测速，静态编译零运行时依赖。
+- **Mihomo 隔离测速脚本（Python 应急版）**：[`scripts/mihomo-speedtest.py`](./scripts/mihomo-speedtest.py)，无需预编译二进制，支持本机 `uv run` 或通过 `ssh <host> 'python3 - ...'` 远程无安装执行。
 - **Cloudflare IPv4 优选脚本**：[`scripts/select-cloudflare-ip.py`](./scripts/select-cloudflare-ip.py)，使用真实 TLS + WebSocket 升级探测筛选 Cloudflare IPv4 并支持按需更新 DNS 记录。
 - **Resin 节点用途探测 CLI**：[`tools/resin-purpose-probe/`](./tools/resin-purpose-probe/README.md)，无第三方依赖的 Node.js CLI，用于探测 Resin 节点池对 `GoogleAI` 与 `OpenCode` 的可用性。
 

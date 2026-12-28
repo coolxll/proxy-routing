@@ -146,7 +146,6 @@ proxy-groups:
     include-all: true
     filter: "(?i)(优质|Premium|💎)"
     proxies:
-      - ♻️ 自动选择
 
   - name: Google
     type: select

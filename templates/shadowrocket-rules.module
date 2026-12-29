@@ -32,7 +32,7 @@ RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/trav
 RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/apple.list,DIRECT,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/direct.list,DIRECT,update-interval=86400
 
-# 中国大陆域名与 IP 直连
+# 中国大陆域名与 IP 直连（DOMAIN-SET 使用与 geosite:cn 同源的 Loyalsoldier direct.txt）
 DOMAIN-SUFFIX,cn,DIRECT
-DOMAIN-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list,DIRECT,update-interval=86400
+DOMAIN-SET,https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt,DIRECT,update-interval=86400
 GEOIP,CN,DIRECT

@@ -25,8 +25,7 @@ payload:
   - DOMAIN-SUFFIX,windows.net
   - DOMAIN-SUFFIX,sfx.ms
   - DOMAIN-SUFFIX,svc.ms
-  # 个人服务：229929605.xyz 只有节点服务器、DERP、认证与订阅等主机保持直连，
-  # 其余子域（komodo、beszel、bk 等 Cloudflare 橙云主机）走代理
+  # 自有域名按主机分流，仅以下直连例外主机保持直连
   - DOMAIN,derp-sh.229929605.xyz
   - DOMAIN,cfcdn.229929605.xyz
   - DOMAIN,cjp.229929605.xyz
@@ -52,8 +51,8 @@ payload:
   - DOMAIN-SUFFIX,feishu.cn
   - DOMAIN-SUFFIX,tencentcos.cn
   - DOMAIN,dl.coolxll.com
-  - DOMAIN-SUFFIX,tail945737.ts.net
-  # Tailscale 控制面与官方 DERP 直连，避免被代理劫持导致 NAT 打洞失败或绕道海外 DERP
+  # Tailscale 控制面、官方 DERP 与 MagicDNS 域名直连（避免 SOCKS5h 主机名访问 *.ts.net 落入海外代理）
+  - DOMAIN-SUFFIX,ts.net
   - DOMAIN-SUFFIX,tailscale.com
   - DOMAIN-SUFFIX,tailscale.io
   # 代理节点服务器：强制直连，避免节点连接再次命中代理形成多重链路

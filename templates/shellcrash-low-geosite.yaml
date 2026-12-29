@@ -13,14 +13,20 @@ ipv6: false
 dns:
   enable: true
   ipv6: false
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - 119.29.29.29
     - 223.5.5.5
   fallback:
-    - 8.8.8.8
-    - 8.8.4.4
     - tls://1.0.0.1:853
     - tls://dns.google:853
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+  nameserver-policy:
+    "+.ts.net":
+      - 100.100.100.100
   fake-ip-filter:
     # 自有域名按主机分流，直连例外排除 Fake-IP
     - "cfcdn.229929605.xyz"
@@ -62,8 +68,9 @@ proxy-groups:
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
+    include-all: true
+    exclude-filter: "(?i)(Home-Shanghai|corp172|上海|内网|限流|配额|优质|按量|计费|备用|Metered|Capped|Premium|OnDemand|💧|💎)"
     proxies:
-      - __ALL_PROXIES__
 
   - name: Google
     type: select
@@ -83,11 +90,11 @@ proxy-groups:
 
   - name: ⬇️ 大流量
     type: select
+    include-all: true
+    exclude-filter: "(?i)(Home-Shanghai|corp172|上海|内网|限流|配额|优质|按量|计费|备用|Metered|Capped|Premium|OnDemand|💧|💎)"
     proxies:
       - ♻️ 自动选择
-      - 🚀 节点选择
       - DIRECT
-      - __ALL_PROXIES__
 
   - name: 🇯🇵 日本
     type: fallback

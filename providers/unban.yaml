@@ -17,10 +17,6 @@ payload:
   - 'DOMAIN,errlog.umeng.com'
   - 'DOMAIN-SUFFIX,mipush.com'
 
-  # Google 下载 CDN 与服务白名单
-  - 'DOMAIN,dl.google.com'
-  - 'DOMAIN-SUFFIX,googletraveladservices.com'
-
   # Epic Games
   - 'DOMAIN-SUFFIX,ol.epicgames.com'
 

@@ -29,16 +29,7 @@ DOMAIN-SUFFIX,windows.net
 DOMAIN-SUFFIX,sfx.ms
 DOMAIN-SUFFIX,svc.ms
 
-# 个人服务：229929605.xyz 默认走代理（Cloudflare 前缀直连质量差时不稳），
-# 仅以下主机保持直连。新增主机时先确认它是否依赖直连。
-#   derp-sh  Tailscale DERP 与 Home-Shanghai 节点，位于家庭 NAT 后
-#   cfcdn/crn/rn 代理节点服务器域名（RN-美国02-CFCDN 优选/原域名 / RN-Hy2-跳跃）
-#   ss.jph2  日本01 同机 Sub-Store
-#   claude   VMiss-美国Tri 同机接入点，同时是其 Hysteria2 的 SNI
-#   sublink  订阅源，代理不可用时仍需可达
-#   auth     TinyAuth，所有面板与 Immich 的 OIDC 依赖
-#   travel   Immich 原片流量，走代理浪费节点带宽
-#   nav      主页，同样落在 RN 节点，直连与代理同速
+# 自有域名按主机分流，仅以下直连例外主机保持直连
 DOMAIN,derp-sh.229929605.xyz
 DOMAIN,cfcdn.229929605.xyz
 DOMAIN,cjp.229929605.xyz
@@ -64,8 +55,8 @@ DOMAIN-SUFFIX,deepseek.com
 DOMAIN-SUFFIX,feishu.cn
 DOMAIN-SUFFIX,tencentcos.cn
 DOMAIN,dl.coolxll.com
-DOMAIN-SUFFIX,tail945737.ts.net
-# Tailscale 控制面与官方 DERP 直连，避免被代理劫持导致 NAT 打洞失败或绕道海外 DERP
+# Tailscale 控制面、官方 DERP 与 MagicDNS 域名直连（避免 SOCKS5h 主机名访问 *.ts.net 落入海外代理）
+DOMAIN-SUFFIX,ts.net
 DOMAIN-SUFFIX,tailscale.com
 DOMAIN-SUFFIX,tailscale.io
 

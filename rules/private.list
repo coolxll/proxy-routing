@@ -6,5 +6,5 @@ IP-CIDR,172.16.0.0/12,no-resolve
 IP-CIDR,169.254.0.0/16,no-resolve
 IP-CIDR,192.168.0.0/16,no-resolve
 IP-CIDR,224.0.0.0/4,no-resolve
-IP-CIDR,fc00::/7,no-resolve
-IP-CIDR,fe80::/10,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
+IP-CIDR6,fe80::/10,no-resolve

@@ -1,5 +1,17 @@
 [
   {
+    "outboundTag": "block",
+    "domain": [
+      "full:trace.dongfangfuli.com",
+      "full:dffe-log.cn-shanghai.log.aliyuncs.com",
+      "full:gio.dongfangfuli.com",
+      "full:h5speed.m.jd.com"
+    ],
+    "enabled": true,
+    "remarks": "隐私与无用埋点拦截",
+    "ruleType": 0
+  },
+  {
     "outboundTag": "direct",
     "domain": [
       "fairplay.l.qq.com",
@@ -11,8 +23,6 @@
       "msg.umengcloud.com",
       "errlog.umeng.com",
       "domain:mipush.com",
-      "dl.google.com",
-      "domain:googletraveladservices.com",
       "domain:ol.epicgames.com",
       "origin-a.akamaihd.net",
       "domain:tracking-protection.cdn.mozilla.net"
@@ -101,6 +111,110 @@
   {
     "outboundTag": "direct",
     "domain": [
+      "domain:do.dsp.mp.microsoft.com",
+      "domain:delivery.mp.microsoft.com",
+      "domain:windowsupdate.com",
+      "domain:update.microsoft.com",
+      "domain:api.cdp.microsoft.com",
+      "domain:windowsupdate.microsoft.com",
+      "domain:definitionupdates.microsoft.com",
+      "domain:download.microsoft.com",
+      "domain:emdl.ws.microsoft.com",
+      "domain:adl.windows.com",
+      "domain:tsfe.trafficshaping.dsp.mp.microsoft.com",
+      "domain:officecdn.microsoft.com",
+      "full:res.public.onecdn.static.microsoft",
+      "full:officecdn-microsoft-com.akamaized.net",
+      "full:officeci-mauservice.azurewebsites.net",
+      "full:update.code.visualstudio.com",
+      "full:vscode.download.prss.microsoft.com",
+      "full:main.vscode-cdn.net"
+    ],
+    "enabled": true,
+    "remarks": "\uD83E\uDE9F Windows / Microsoft Update \u76F4\u8FDE",
+    "ruleType": 0
+  },
+  {
+    "port": "443",
+    "network": "udp",
+    "outboundTag": "block",
+    "domain": [
+      "domain:copilot.microsoft.com",
+      "domain:copilot.cloud.microsoft",
+      "domain:m365.cloud.microsoft",
+      "full:edgeservices.bing.com",
+      "domain:bing.com",
+      "domain:bing.net",
+      "domain:bingapis.com",
+      "domain:msn.com",
+      "domain:virtualearth.net",
+      "domain:microsoft.com",
+      "domain:microsoft365.com",
+      "domain:microsoftusercontent.com",
+      "domain:cloud.microsoft",
+      "domain:static.microsoft",
+      "domain:usercontent.microsoft",
+      "domain:mx.microsoft",
+      "domain:office.com",
+      "domain:office.net",
+      "domain:office365.com",
+      "domain:officeapps.live.com",
+      "domain:msocdn.com",
+      "domain:outlook.com",
+      "domain:onenote.com",
+      "domain:onenote.net",
+      "domain:skype.com",
+      "domain:skypeassets.com"
+    ],
+    "enabled": true,
+    "remarks": "阻断 Microsoft / Copilot 代理域名 UDP/443 (QUIC)",
+    "ruleType": 0
+  },
+  {
+    "outboundTag": "proxy",
+    "domain": [
+      "domain:copilot.microsoft.com",
+      "domain:copilot.cloud.microsoft",
+      "domain:m365.cloud.microsoft",
+      "full:edgeservices.bing.com"
+    ],
+    "enabled": true,
+    "remarks": "\uD83E\uDD16 Microsoft Copilot",
+    "ruleType": 0
+  },
+  {
+    "outboundTag": "proxy",
+    "domain": [
+      "domain:bing.com",
+      "domain:bing.net",
+      "domain:bingapis.com",
+      "domain:msn.com",
+      "domain:virtualearth.net",
+      "domain:microsoft.com",
+      "domain:microsoft365.com",
+      "domain:microsoftusercontent.com",
+      "domain:cloud.microsoft",
+      "domain:static.microsoft",
+      "domain:usercontent.microsoft",
+      "domain:mx.microsoft",
+      "domain:office.com",
+      "domain:office.net",
+      "domain:office365.com",
+      "domain:officeapps.live.com",
+      "domain:msocdn.com",
+      "domain:outlook.com",
+      "domain:onenote.com",
+      "domain:onenote.net",
+      "domain:skype.com",
+      "domain:skypeassets.com"
+    ],
+    "enabled": true,
+    "remarks": "\u24C2\uFE0F Bing / Microsoft 365",
+    "ruleType": 0
+  },
+  {
+    "outboundTag": "direct",
+    "domain": [
       "domain:token-plan-cn.xiaomimimo.com",
       "full:derp-sh.229929605.xyz",
       "full:cfcdn.229929605.xyz",
@@ -126,7 +240,9 @@
       "domain:feishu.cn",
       "domain:tencentcos.cn",
       "full:dl.coolxll.com",
-      "domain:tail945737.ts.net",
+      "domain:ts.net",
+      "domain:tailscale.com",
+      "domain:tailscale.io",
       "domain:msftconnecttest.com",
       "domain:msftncsi.com",
       "domain:onedrive.com",
@@ -181,79 +297,56 @@
     "ruleType": 0
   },
   {
-    "outboundTag": "direct",
-    "domain": [
-      "domain:do.dsp.mp.microsoft.com",
-      "domain:delivery.mp.microsoft.com",
-      "domain:windowsupdate.com",
-      "domain:update.microsoft.com",
-      "domain:api.cdp.microsoft.com",
-      "domain:windowsupdate.microsoft.com",
-      "domain:definitionupdates.microsoft.com",
-      "domain:download.microsoft.com",
-      "domain:emdl.ws.microsoft.com",
-      "domain:adl.windows.com",
-      "domain:tsfe.trafficshaping.dsp.mp.microsoft.com",
-      "domain:officecdn.microsoft.com",
-      "full:res.public.onecdn.static.microsoft",
-      "full:officecdn-microsoft-com.akamaized.net",
-      "full:officeci-mauservice.azurewebsites.net",
-      "full:update.code.visualstudio.com",
-      "full:vscode.download.prss.microsoft.com",
-      "full:main.vscode-cdn.net"
-    ],
-    "enabled": true,
-    "remarks": "\uD83E\uDE9F Windows / Microsoft Update \u76F4\u8FDE",
-    "ruleType": 0
-  },
-  {
-    "outboundTag": "proxy",
-    "domain": [
-      "domain:copilot.microsoft.com",
-      "domain:copilot.cloud.microsoft",
-      "domain:m365.cloud.microsoft",
-      "full:edgeservices.bing.com"
-    ],
-    "enabled": true,
-    "remarks": "\uD83E\uDD16 Microsoft Copilot",
-    "ruleType": 0
-  },
-  {
-    "outboundTag": "proxy",
-    "domain": [
-      "domain:bing.com",
-      "domain:bing.net",
-      "domain:bingapis.com",
-      "domain:msn.com",
-      "domain:virtualearth.net",
-      "domain:microsoft.com",
-      "domain:microsoft365.com",
-      "domain:microsoftusercontent.com",
-      "domain:cloud.microsoft",
-      "domain:static.microsoft",
-      "domain:usercontent.microsoft",
-      "domain:mx.microsoft",
-      "domain:office.com",
-      "domain:office.net",
-      "domain:office365.com",
-      "domain:officeapps.live.com",
-      "domain:msocdn.com",
-      "domain:outlook.com",
-      "domain:onenote.com",
-      "domain:onenote.net",
-      "domain:skype.com",
-      "domain:skypeassets.com"
-    ],
-    "enabled": true,
-    "remarks": "\u24C2\uFE0F Bing / Microsoft 365",
-    "ruleType": 0
-  },
-  {
     "port": "443",
     "network": "udp",
     "outboundTag": "block",
+    "domain": [
+      "full:cloudcode-pa.googleapis.com",
+      "domain:geminicli.com",
+      "domain:goo.gle",
+      "domain:antigravity.google",
+      "domain:antigravity-unleash.goog",
+      "full:antigravity-hub-auto-updater-974169037036.us-central1.run.app",
+      "full:antigravity-ide-auto-updater-974169037036.us-central1.run.app",
+      "full:antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+      "full:api.deps.dev",
+      "domain:gvt3.com",
+      "domain:android.com",
+      "domain:android.apis.google.com",
+      "geosite:google",
+      "domain:iflow.cn",
+      "annas-archive",
+      "domain:annas-archive.org",
+      "domain:annas-archive.se",
+      "domain:annas-archive.li",
+      "domain:annas-archive.gl",
+      "domain:annas-archive.gd",
+      "libgen",
+      "domain:libgen.is",
+      "domain:libgen.rs",
+      "domain:libgen.li",
+      "domain:libgen.rocks",
+      "domain:library.lol",
+      "z-library",
+      "zlibrary",
+      "domain:z-library.sk",
+      "domain:1lib.sk",
+      "domain:z-lib.id",
+      "domain:z-lib.gs",
+      "domain:nyaa.si",
+      "domain:acg.rip",
+      "domain:dmm.com",
+      "domain:dmm.co.jp",
+      "domain:dmm-extension.com",
+      "domain:dmmapis.com",
+      "domain:dmmrex.com",
+      "domain:fanza.jp",
+      "domain:plus.fanza.com",
+      "full:api-p.videomarket.jp"
+    ],
     "enabled": true,
-    "remarks": "阻断udp443"
+    "remarks": "阻断 Google / 海外 / DMM 代理域名 UDP/443 (QUIC)",
+    "ruleType": 0
   },
   {
     "outboundTag": "proxy",
@@ -390,6 +483,18 @@
     "remarks": "\u7ED5\u8FC7\u4E2D\u56FD\u516C\u5171DNS\u57DF\u540D"
   },
   {
+    "port": "443",
+    "network": "udp",
+    "outboundTag": "block",
+    "domain": [
+      "domain:229929605.xyz",
+      "domain:bytecloudapp.com"
+    ],
+    "enabled": true,
+    "remarks": "阻断自有代理域名 UDP/443 (QUIC)",
+    "ruleType": 0
+  },
+  {
     "outboundTag": "proxy",
     "domain": [
       "domain:229929605.xyz",
@@ -418,12 +523,21 @@
   {
     "outboundTag": "direct",
     "domain": [
+      "domain:dongfu1.com",
       "domain:dongfangfuli.com",
       "domain:dongfuhealth.com",
-      "domain:psf-dev.com"
+      "domain:psf-dev.com",
+      "domain:ocjfuli.com"
     ],
     "enabled": true,
     "remarks": "\u516C\u53F8\u76F4\u8FDE",
     "ruleType": 0
+  },
+  {
+    "port": "443",
+    "network": "udp",
+    "outboundTag": "block",
+    "enabled": true,
+    "remarks": "阻断udp443"
   }
 ]

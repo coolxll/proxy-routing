@@ -1,5 +1,5 @@
 #!name=Proxy Routing Rules
-#!desc=自用代理分流规则模块（与 proxy-routing 仓库保持 100% 对齐，依赖 6 个核心策略组）
+#!desc=自用代理分流规则模块（与 proxy-routing 仓库对齐，直连用 DIRECT、代理统一走首页内置 PROXY，无需额外策略组）
 #!author=coolxll
 #!category=Routing
 
@@ -26,19 +26,13 @@ RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/down
 # Windows / Microsoft Update（WinHTTP / DO 默认直连）
 RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/windows-update.list,DIRECT,update-interval=86400
 
-# 大流量（必须在 Google 前，避免 googlevideo.com 提前被 Google 匹配）
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/traffic-heavy.list,⬇️ 大流量,update-interval=86400
-
-# Google 专属
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/google.list,Google,update-interval=86400
-
-# AI 平台
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/ai.list,🤖 AI,update-interval=86400
-
-# Microsoft / GitHub / Telegram / 通用代理全部归入 🚀 节点选择
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/microsoft.list,🚀 节点选择,update-interval=86400
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/github.list,🚀 节点选择,update-interval=86400
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/telegram.list,🚀 节点选择,update-interval=86400
+# 明确走代理的服务（统一走首页当前选中的 PROXY 节点）
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/traffic-heavy.list,PROXY,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/google.list,PROXY,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/ai.list,PROXY,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/microsoft.list,PROXY,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/github.list,PROXY,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/telegram.list,PROXY,update-interval=86400
 
 # 银行 / 海外机酒 / Apple 核心与认证服务直连
 RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/bank.list,DIRECT,update-interval=86400
@@ -46,14 +40,15 @@ RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/trav
 RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/apple.list,DIRECT,update-interval=86400
 
 # DMM / FANZA
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/dmm.list,🇯🇵 日本,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/dmm.list,PROXY,update-interval=86400
 
 # 额外直连
 RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/direct.list,DIRECT,update-interval=86400
 
 # 额外代理
-RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/proxy.list,🚀 节点选择,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/coolxll/proxy-routing/main/rules/proxy.list,PROXY,update-interval=86400
 
-# 中国域名与 IP 直连
-RULE-SET,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list,DIRECT,update-interval=86400
+# 中国大陆域名与 IP 直连
+DOMAIN-SUFFIX,cn,DIRECT
+DOMAIN-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list,DIRECT,update-interval=86400
 GEOIP,CN,DIRECT

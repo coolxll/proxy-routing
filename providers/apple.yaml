@@ -1,6 +1,6 @@
 payload:
-  # Apple 核心与认证服务（Apple ID、iCloud、App Store、APNs 推送等）
-  # 注：系统固件与大更新包在 traffic-heavy 规则集中先行匹配并走大流量策略
+  # Apple 核心与认证服务（Apple ID、iCloud、App Store、APNs 推送、系统更新 CDN 等）
+  # 统一走直连以利用 Apple 国内本土 CDN 并避免数据中心 IP 触发登录风控
 
   # 核心主域名（覆盖 appleid.apple.com, gsa.apple.com, idmsa.apple.com, push.apple.com 等）
   - DOMAIN-SUFFIX,apple.com

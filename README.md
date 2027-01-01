@@ -59,7 +59,7 @@
 | **🛑 广告并集** | 上述三套上游广告规则的合并去重结果，由脚本生成，替代客户端侧的 `GEOSITE,category-ads-all`。 | `ad-union.list` / `ad-union.yaml` | 约 2300 条广告/追踪域名 |
 | **📥 BT/P2P 下载防封** | BT / P2P 及下载类流量直连，降低代理节点封禁风险。 | `download.list` / `download.yaml` | 下载与 P2P Tracker 规则 |
 | **🪟 Windows 更新** | Windows Update、Delivery Optimization、Microsoft Store、Edge 与 Microsoft 365 Apps 更新。默认直连，降低 WinHTTP、TLS 检查和 HTTP Range 不兼容导致的失败；同时涵盖 Mac Office 更新 CDN。 | `windows-update.list` / `windows-update.yaml` | `*.do.dsp.mp.microsoft.com`, `*.delivery.mp.microsoft.com`, `*.windowsupdate.com`, Office CDN 等 |
-| **⬇️ 大流量** | 包含 YouTube、包管理器（npm, pypi, docker, brew 等）、Apple 系统更新以及 AI CDN/静态资源。Windows Update 因 WinHTTP / Delivery Optimization 的特殊要求单独分组。 | `traffic-heavy.list` / `traffic-heavy.yaml` | YouTube, Docker, npmjs, PyPI, Homebrew, Apple 更新、AI CDN 等 |
+| **⬇️ 大流量** | 包含 YouTube、包管理器（npm, pypi, docker, brew 等）、AI CDN/静态资源及软件更新大包。Windows Update 与 Apple 系统更新均直连。 | `traffic-heavy.list` / `traffic-heavy.yaml` | YouTube, Docker, npmjs, PyPI, Homebrew, AI CDN 等 |
 | **Google** | Google 服务与 Gemini AI。单独成组以实现更高优先级的分流与连接策略。 | `google.list` / `google.yaml` | Google 基础服务、Gemini AI (`gemini.google.com`, `aistudio.google.com`, `notebooklm.google.com`) |
 | **🤖 AI 平台** | 包含主流 AI 平台（不含 Google Gemini）。微软 Copilot 及 Edge Copilot 入口也在此组，以使用地区合适、质量较高且出口一致的节点。 | `ai.list` / `ai.yaml` | OpenAI, Claude, DeepSeek, Mistral, Microsoft Copilot, Cursor 等 |
 | **Ⓜ️ Microsoft** | Bing、Microsoft 365、Office、Outlook、OneDrive、SharePoint、账号登录与协作服务。与 Windows Update、Copilot 分组，避免策略互相牵连。 | `microsoft.list` / `microsoft.yaml` | Bing, Microsoft 365, Office, OneDrive, Entra ID 等 |
@@ -67,7 +67,7 @@
 | **✈️ Telegram** | Telegram 专属域名和 CDN 地址。 | `telegram.list` / `telegram.yaml` | `t.me`, `telegram.org` 等 |
 | **🏦 银行** | 银行网站，默认直连以避免代理出口 IP 触发登录风控。 | `bank.list` / `bank.yaml` | `hsbc.com.sg`, `hsbc.com.hk`, `hsbcnet.com` 等 |
 | **✈️ 机酒出行** | 海外航空、酒店与出行预订相关站点，保持直连减少风控校验。 | `travel-direct.list` / `travel-direct.yaml` | 航司、酒店及预订站点 |
-| **🍎 Apple** | Apple ID 认证、iCloud、App Store、APNs 推送等核心服务默认直连，避免数据中心 IP 触发登录风控与双重认证延迟；系统更新包在 `traffic-heavy` 先行匹配。 | `apple.list` / `apple.yaml` | `appleid.apple.com`, `gsa.apple.com`, `apple.com`, `icloud.com`, `17.0.0.0/8` 等 |
+| **🍎 Apple** | Apple ID 认证、iCloud、App Store、APNs 推送及系统固件/OTA 更新 CDN 统一直连，充分利用国内本土 CDN 并避免数据中心 IP 触发登录风控与双重认证延迟。 | `apple.list` / `apple.yaml` | `appleid.apple.com`, `gsa.apple.com`, `apple.com`, `icloud.com`, `cdn-apple.com`, `17.0.0.0/8` 等 |
 | **🇯🇵 DMM / FANZA** | 日本区服务固定进入日本策略组，使用远端 list，避免客户端缺少 `geosite:dmm` 标签而加载失败。 | `dmm.list` / `dmm.yaml` | `dmm.com`, `dmm.co.jp`, `dmmapis.com` 等 |
 | **🎯 直连** | 额外补充的直连域名与连通性检测端点。 | `direct.list` / `direct.yaml` | `msftconnecttest.com`, `msftncsi.com`, `onedrive.com`, `tailscale.com` 等 |
 | **🌐 代理** | 通用代理规则，用于补充 `geolocation-!cn` 之外需要代理的域名。 | `proxy.list` / `proxy.yaml` | WhatsApp, Signal, Reddit 等 |

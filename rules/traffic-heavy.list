@@ -32,13 +32,6 @@ DOMAIN-SUFFIX,crates.io
 DOMAIN-SUFFIX,rubygems.org
 DOMAIN-SUFFIX,nuget.org
 
-# 系统更新
-DOMAIN,swcdn.apple.com
-DOMAIN,swdownload.apple.com
-DOMAIN,updates.cdn-apple.com
-DOMAIN,appldnld.apple.com
-DOMAIN,mesu.apple.com
-
 # AI CDN / 静态资源
 DOMAIN,releases.openai.com
 DOMAIN-SUFFIX,oaistatic.com
